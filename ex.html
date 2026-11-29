@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HISTORIA — Petualangan Proklamasi</title>
+<style>
+:root{--bg:#0b1220;--panel:rgba(19,31,51,.82);--line:rgba(255,255,255,.12);--gold:#f4c76b;--cream:#f6ead0;--red:#e65d5d;--muted:#aab6c9;--green:#72d6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f8f4eb;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;overflow-x:hidden}
+#scene{position:fixed;inset:0;z-index:-2}body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 25%,rgba(30,55,86,.28),rgba(5,10,19,.88) 75%),linear-gradient(120deg,rgba(8,15,27,.45),rgba(7,12,22,.8))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,64px);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5;background:rgba(7,13,24,.68)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.18em}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f8d98d,#bd7c36);display:grid;place-items:center;color:#182033;font-size:20px;box-shadow:0 0 25px #e9b85b55}
+nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:0}.nav-btn,.ghost{background:transparent;color:#d8e0eb;border:1px solid var(--line);padding:9px 13px;border-radius:12px}.nav-btn:hover,.ghost:hover{border-color:var(--gold);color:var(--gold)}
+main{width:min(1100px,92vw);margin:0 auto;padding:36px 0 70px}.screen{display:none;animation:rise .45s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{min-height:68vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}.eyebrow{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(2.8rem,7vw,5.8rem);line-height:.94;margin:15px 0 20px;letter-spacing:-.055em}.hero h1 span{color:var(--gold)}.lead{color:#c1ccdb;line-height:1.75;max-width:610px}.hero-art{min-height:340px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(244,199,107,.13),rgba(21,37,59,.52));display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 25px 90px #0005}.hero-art:before{content:"17 • 08 • 1945";font-family:Georgia,serif;font-size:clamp(2rem,5vw,4.2rem);color:#f4d28b;opacity:.9;text-shadow:0 0 35px #e4a84c55}.hero-art:after{content:"INDONESIA MERDEKA";position:absolute;bottom:28px;letter-spacing:.28em;font-size:.7rem;color:#e8d9b8}.sun{position:absolute;width:190px;height:190px;border:1px solid #f4c76b55;border-radius:50%;box-shadow:0 0 60px #f4c76b22}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.primary{background:linear-gradient(135deg,#f5d78f,#d99a48);color:#172033;padding:13px 20px;border-radius:13px;font-weight:850;box-shadow:0 8px 28px #d99a4833}.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:12px 0 24px}.section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);backdrop-filter:blur(16px);box-shadow:0 18px 55px #0003}.level-grid,.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.level-card{padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#1b2a42dd,#101a2bdd);min-height:210px;display:flex;flex-direction:column}.level-no{color:var(--gold);font-size:.75rem;letter-spacing:.15em;font-weight:800}.level-card h3{font-size:1.35rem;margin:12px 0 8px}.level-card p{color:#b7c3d3;line-height:1.55;font-size:.93rem}.level-card button{margin-top:auto;align-self:flex-start}.pill{font-size:.72rem;padding:5px 9px;border:1px solid #f4c76b66;border-radius:99px;color:var(--gold);width:max-content}
+.progress-wrap{height:8px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:12px 0 22px}.progress{height:100%;background:linear-gradient(90deg,#d88d40,#f5d78f);width:0%;transition:width .3s}
+.question{font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.4;margin:12px 0 22px}.answers{display:grid;gap:10px}.answer{padding:14px 16px;text-align:left;border-radius:13px;border:1px solid var(--line);background:#ffffff09;color:#f5f2eb}.answer:hover{border-color:var(--gold);background:#f4c76b12}.answer.correct{border-color:var(--green);background:#72d6a018}.answer.wrong{border-color:var(--red);background:#e65d5d18}.feedback{min-height:28px;margin:14px 0;color:var(--gold);font-weight:650}.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.timeline-list{display:grid;gap:10px;margin:18px 0}.timeline-item{display:flex;align-items:center;gap:12px;background:#ffffff0a;border:1px solid var(--line);padding:12px;border-radius:13px}.timeline-item select{margin-left:auto;max-width:190px;background:#17253a;color:#fff;border:1px solid var(--line);padding:9px;border-radius:9px}.timeline-item b{color:var(--gold);font-size:.8rem}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}.gallery-card{padding:20px;border:1px solid var(--line);border-radius:18px;background:#142239c9}.gallery-card .symbol{font-size:2rem}.gallery-card h3{margin:10px 0 6px}.gallery-card p{color:#bac6d5;line-height:1.6;margin:0}
+.score-big{font-size:clamp(3rem,10vw,6rem);font-weight:900;color:var(--gold);line-height:1}.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{padding:14px 18px;background:#ffffff0a;border:1px solid var(--line);border-radius:14px;min-width:120px}.stat strong{display:block;font-size:1.4rem;color:var(--gold)}.small{font-size:.82rem;color:var(--muted)}footer{text-align:center;padding:25px;color:#7f8da2;border-top:1px solid var(--line);font-size:.8rem}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f4c76b;color:#152033;padding:11px 18px;border-radius:12px;font-weight:800;display:none;z-index:10}
+@media(max-width:760px){header{align-items:flex-start;gap:12px;flex-direction:column}.hero{grid-template-columns:1fr;padding-top:20px}.hero-art{min-height:230px}.level-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.timeline-item{align-items:flex-start;flex-wrap:wrap}.timeline-item select{margin-left:0;width:100%;max-width:none}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<header>
+  <div class="brand"><div class="brand-mark">✦</div><span>HISTORIA</span></div>
+  <nav>
+    <button class="nav-btn" onclick="showScreen('home')">Beranda</button>
+    <button class="nav-btn" onclick="showScreen('missions')">Misi</button>
+    <button class="nav-btn" onclick="showScreen('gallery')">Galeri</button>
+    <button class="nav-btn" onclick="showScreen('result')">Hasil</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Game edukasi sejarah • SMA/SMK kelas XI • Fase F</div>
+      <h1>JEJAK MENUJU<br><span>MERDEKA.</span></h1>
+      <p class="lead">Masuki perjalanan sejarah Proklamasi Kemerdekaan Indonesia. Pecahkan tantangan, susun kronologi, kenali tokoh, dan buktikan bahwa kamu siap menjadi penjelajah sejarah!</p>
+      <div class="actions"><button class="primary" onclick="showScreen('missions')">Mulai Petualangan →</button><button class="ghost" onclick="showGuide()">Cara Bermain</button></div>
+      <p class="small" style="margin-top:18px">Selesaikan 3 level • Kumpulkan poin • Buka galeri sejarah</p>
+    </div>
+    <div class="hero-art"><div class="sun"></div></div>
+  </div>
+  <div class="panel"><div class="eyebrow">Misi pembelajaran</div><h2>Rekonstruksi sejarah, bukan sekadar menghafal.</h2><p class="muted">Urutkan peristiwa dari Rengasdengklok hingga pembacaan teks Proklamasi secara akurat. Dapatkan umpan balik setelah setiap tantangan.</p></div>
+</section>
+
+<section id="missions" class="screen">
+  <div class="section-head"><div><div class="eyebrow">Peta perjalanan</div><h2>Pilih Misi Petualangan</h2><div class="muted">Tiga babak penting menuju Proklamasi Kemerdekaan.</div></div><div class="pill" id="scorePill">⭐ 0 poin</div></div>
+  <div class="level-grid">
+    <article class="level-card"><div class="level-no">LEVEL 01</div><h3>Peristiwa Rengasdengklok</h3><p>Telusuri perbedaan pandangan golongan muda dan tua serta alasan Soekarno-Hatta dibawa ke Rengasdengklok.</p><button class="primary" onclick="startQuiz(0)">Masuk Level →</button></article>
+    <article class="level-card"><div class="level-no">LEVEL 02</div><h3>Perumusan Teks Proklamasi</h3><p>Kenali proses perumusan naskah Proklamasi dan tokoh-tokoh yang berperan di dalamnya.</p><button class="primary" onclick="startQuiz(1)">Masuk Level →</button></article>
+    <article class="level-card"><div class="level-no">LEVEL 03</div><h3>Detik-Detik Proklamasi</h3><p>Pelajari persiapan, waktu, tempat, dan tokoh dalam pembacaan Proklamasi 17 Agustus 1945.</p><button class="primary" onclick="startQuiz(2)">Masuk Level →</button></article>
+  </div>
+  <div class="panel" style="margin-top:18px"><div class="eyebrow">Tantangan tambahan</div><h3>Uji Ketepatan Kronologi</h3><p class="muted">Susun peristiwa penting sesuai urutan waktu. Setiap urutan yang tepat menambah poinmu.</p><button class="ghost" onclick="showScreen('timeline')">Buka Tantangan Timeline →</button></div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="topline"><span id="quizLevel">LEVEL 01</span><span id="questionCount">Pertanyaan 1/3</span><span id="quizScore">⭐ 0</span></div>
+  <div class="progress-wrap"><div class="progress" id="quizProgress"></div></div>
+  <div class="panel"><div class="eyebrow">Tantangan sejarah</div><div class="question" id="questionText"></div><div class="answers" id="answerList"></div><div class="feedback" id="feedback"></div><button id="nextBtn" class="primary" style="display:none" onclick="nextQuestion()">Lanjut →</button></div>
+  <button class="ghost" style="margin-top:16px" onclick="showScreen('missions')">← Kembali ke misi</button>
+</section>
+
+<section id="timeline" class="screen">
+  <div class="section-head"><div><div class="eyebrow">Tantangan kronologi</div><h2>Susun Garis Waktu</h2><div class="muted">Pilih urutan yang tepat untuk setiap peristiwa.</div></div></div>
+  <div class="panel"><p class="muted">Pasangkan nomor urutan 1–4 pada setiap peristiwa, dari yang paling awal.</p><div class="timeline-list" id="timelineList"></div><button class="primary" onclick="checkTimeline()">Periksa Jawaban</button><div class="feedback" id="timelineFeedback"></div></div>
+</section>
+
+<section id="gallery" class="screen">
+  <div class="section-head"><div><div class="eyebrow">Arsip pengetahuan</div><h2>Galeri Tokoh & Dokumen</h2><div class="muted">Kenali peran tokoh dan dokumen penting dalam Proklamasi.</div></div></div>
+  <div class="gallery-grid">
+    <article class="gallery-card"><div class="symbol">🇮🇩</div><h3>Soekarno</h3><p>Membacakan teks Proklamasi Kemerdekaan Indonesia pada 17 Agustus 1945 di Pegangsaan Timur 56, Jakarta.</p></article>
+    <article class="gallery-card"><div class="symbol">📜</div><h3>Mohammad Hatta</h3><p>Tokoh yang bersama Soekarno menandatangani naskah Proklamasi atas nama bangsa Indonesia.</p></article>
+    <article class="gallery-card"><div class="symbol">✍️</div><h3>Ahmad Soebardjo</h3><p>Berperan dalam menjembatani golongan muda dan golongan tua serta ikut dalam perumusan teks Proklamasi.</p></article>
+    <article class="gallery-card"><div class="symbol">🖋️</div><h3>Sayuti Melik</h3><p>Mengetik naskah Proklamasi setelah dirumuskan. Naskah ketikan menjadi teks yang dibacakan saat Proklamasi.</p></article>
+    <article class="gallery-card"><div class="symbol">🏠</div><h3>Rumah Laksamana Maeda</h3><p>Tempat perumusan naskah Proklamasi pada malam 16 Agustus hingga dini hari 17 Agustus 1945.</p></article>
+    <article class="gallery-card"><div class="symbol">📄</div><h3>Naskah Proklamasi</h3><p>Pernyataan kemerdekaan bangsa Indonesia yang dibacakan pada 17 Agustus 1945. Naskah dirumuskan oleh Soekarno, Hatta, dan Ahmad Soebardjo.</p></article>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="section-head"><div><div class="eyebrow">Rekap petualangan</div><h2>Hasil Perjalananmu</h2><div class="muted">Terus belajar dan tingkatkan pemahaman sejarahmu.</div></div></div>
+  <div class="panel"><div class="eyebrow">Total poin</div><div class="score-big" id="finalScore">0</div><p class="muted" id="resultMessage">Selesaikan misi untuk melihat hasil belajarmu.</p><div class="stat-row"><div class="stat"><strong id="doneCount">0/3</strong><span class="small">Level selesai</span></div><div class="stat"><strong id="bestScore">0</strong><span class="small">Jawaban benar</span></div><div class="stat"><strong id="badgeCount">0</strong><span class="small">Badge</span></div></div><button class="primary" onclick="resetGame()">Main Lagi ↻</button><button class="ghost" onclick="showScreen('missions')" style="margin-left:8px">Kembali ke Misi</button></div>
+</section>
+</main>
+<footer>HISTORIA • Media pembelajaran interaktif sejarah Proklamasi Kemerdekaan Indonesia</footer>
+<div class="toast" id="toast"></div>
+<script>
+const quizData=[
+[
+{q:"Mengapa golongan muda membawa Soekarno dan Mohammad Hatta ke Rengasdengklok pada 16 Agustus 1945?",a:["Agar menjauh dari pengaruh Jepang dan segera memproklamasikan kemerdekaan","Untuk menyusun strategi perang melawan Sekutu","Untuk menghadiri sidang PPKI","Untuk menemui pemerintah Belanda"],c:0,e:"Golongan muda mendesak Proklamasi segera dilaksanakan dan berupaya menjauhkan Soekarno-Hatta dari pengaruh Jepang."},
+{q:"Peristiwa Rengasdengklok terjadi pada tanggal …",a:["15 Agustus 1945","16 Agustus 1945","17 Agustus 1945","18 Agustus 1945"],c:1,e:"Peristiwa Rengasdengklok berlangsung pada 16 Agustus 1945."},
+{q:"Tokoh yang membantu menjembatani kesepakatan antara golongan muda dan golongan tua adalah …",a:["Sayuti Melik","Sukarni","Ahmad Soebardjo","Wikana"],c:2,e:"Ahmad Soebardjo berperan dalam perundingan yang membawa Soekarno-Hatta kembali ke Jakarta."}
+],
+[
+{q:"Di rumah siapakah naskah Proklamasi dirumuskan?",a:["Laksamana Tadashi Maeda","Sutan Sjahrir","Ki Hajar Dewantara","Mohammad Yamin"],c:0,e:"Perumusan naskah Proklamasi dilakukan di rumah Laksamana Maeda."},
+{q:"Siapa saja tokoh yang merumuskan naskah Proklamasi?",a:["Soekarno, Hatta, dan Ahmad Soebardjo","Soekarno, Sayuti Melik, dan Sukarni","Hatta, Wikana, dan Chaerul Saleh","Soekarno, Sjahrir, dan Maeda"],c:0,e:"Perumusan dilakukan oleh Soekarno, Mohammad Hatta, dan Ahmad Soebardjo."},
+{q:"Siapa yang mengetik naskah Proklamasi?",a:["Sukarni","Sayuti Melik","Wikana","B.M. Diah"],c:1,e:"Sayuti Melik mengetik naskah Proklamasi setelah konsep dirumuskan."}
+],
+[
+{q:"Proklamasi Kemerdekaan Indonesia dibacakan pada …",a:["16 Agustus 1945","17 Agustus 1945","18 Agustus 1945","20 Agustus 1945"],c:1,e:"Proklamasi Kemerdekaan Indonesia dibacakan pada 17 Agustus 1945."},
+{q:"Di manakah pembacaan teks Proklamasi dilaksanakan?",a:["Lapangan Ikada","Jalan Pegangsaan Timur No. 56, Jakarta","Rumah Laksamana Maeda","Gedung Volksraad"],c:1,e:"Pembacaan Proklamasi berlangsung di Pegangsaan Timur No. 56, Jakarta."},
+{q:"Siapa yang menandatangani naskah Proklamasi atas nama bangsa Indonesia?",a:["Soekarno dan Mohammad Hatta","Soekarno dan Sayuti Melik","Hatta dan Ahmad Soebardjo","Sukarni dan Wikana"],c:0,e:"Naskah Proklamasi ditandatangani Soekarno dan Mohammad Hatta atas nama bangsa Indonesia."}
+]];
+let score=0,correct=0,completed=new Set(),level=0,qIndex=0,answered=false;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='result')updateResult();if(id==='missions')document.getElementById('scorePill').textContent='⭐ '+score+' poin';}
+function showGuide(){alert('Cara bermain:\\n1. Pilih salah satu dari tiga level misi.\\n2. Baca pertanyaan dan pilih satu jawaban.\\n3. Jawaban benar mendapat 10 poin dan penjelasan.\\n4. Selesaikan tantangan Timeline untuk bonus poin.\\n5. Buka Galeri Tokoh & Dokumen untuk memperkaya pengetahuan.');}
+function startQuiz(n){level=n;qIndex=0;answered=false;showScreen('quiz');renderQuestion();}
+function renderQuestion(){let item=quizData[level][qIndex];document.getElementById('quizLevel').textContent='LEVEL 0'+(level+1);document.getElementById('questionCount').textContent='Pertanyaan '+(qIndex+1)+'/3';document.getElementById('quizScore').textContent='⭐ '+score;document.getElementById('quizProgress').style.width=((qIndex)/3*100)+'%';document.getElementById('questionText').textContent=item.q;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').style.display='none';let list=document.getElementById('answerList');list.innerHTML='';item.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>chooseAnswer(i,b);list.appendChild(b)});answered=false;}
+function chooseAnswer(i,btn){if(answered)return;answered=true;let item=quizData[level][qIndex];document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct');});if(i===item.c){score+=10;correct++;document.getElementById('feedback').textContent='✓ Tepat! '+item.e;}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='Belum tepat. '+item.e;}document.getElementById('quizScore').textContent='⭐ '+score;document.getElementById('nextBtn').style.display='inline-block';document.getElementById('nextBtn').textContent=qIndex===2?'Selesaikan Level ✓':'Pertanyaan Berikutnya →';}
+function nextQuestion(){if(qIndex<2){qIndex++;renderQuestion()}else{completed.add(level);showToast('Level selesai! Progres tersimpan.');showScreen('missions');}}
+const timelineEvents=[
+{t:"Perumusan teks Proklamasi di rumah Laksamana Maeda",order:3},
+{t:"Peristiwa Rengasdengklok",order:1},
+{t:"Pembacaan Proklamasi Kemerdekaan",order:4},
+{t:"Jepang menyatakan menyerah kepada Sekutu",order:0}
+];
+function buildTimeline(){let list=document.getElementById('timelineList');list.innerHTML='';timelineEvents.forEach((ev,i)=>{let d=document.createElement('div');d.className='timeline-item';d.innerHTML='<b>PERISTIWA</b><span style="flex:1">'+ev.t+'</span>';let s=document.createElement('select');s.id='time'+i;s.innerHTML='<option value="">Pilih urutan</option>'+[1,2,3,4].map(x=>'<option value="'+x+'">'+x+'</option>').join('');d.appendChild(s);list.appendChild(d)});}
+function checkTimeline(){let correctOrder=[0,1,2,3];let events=timelineEvents.map((e,i)=>({i,order:e.order})).sort((a,b)=>a.order-b.order);let ok=0;events.forEach((e,pos)=>{let chosen=Number(document.getElementById('time'+e.i).value);if(chosen===pos+1)ok++});let fb=document.getElementById('timelineFeedback');if(ok===4){score+=20;fb.textContent='Sempurna! Semua peristiwa tersusun tepat. Bonus +20 poin.';showToast('+20 poin kronologi!')}else{fb.textContent=ok+' dari 4 urutan tepat. Coba lagi dan perhatikan kronologi peristiwa.';}document.getElementById('scorePill').textContent='⭐ '+score+' poin';}
+function updateResult(){document.getElementById('finalScore').textContent=score;document.getElementById('doneCount').textContent=completed.size+'/3';document.getElementById('bestScore').textContent=correct;document.getElementById('badgeCount').textContent=completed.size;document.getElementById('resultMessage').textContent=completed.size===3?'Luar biasa! Kamu telah menuntaskan seluruh misi Proklamasi.': 'Kamu telah memulai perjalanan. Selesaikan semua level untuk memperoleh lencana Penjelajah Sejarah.';}
+function resetGame(){score=0;correct=0;completed.clear();buildTimeline();showScreen('missions');}
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1800);}
+buildTimeline();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const canvas=document.getElementById('scene');
+if(!window.THREE){canvas.style.background='radial-gradient(circle at 50% 35%,#203650,#09111e 70%)';return;}
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x091321,.035);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);camera.position.set(0,1.2,12);
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+scene.add(new THREE.AmbientLight(0x8ca6c8,.65));const key=new THREE.PointLight(0xf4c76b,2.2,30);key.position.set(2,3,5);scene.add(key);
+const nucleus=new THREE.Group();scene.add(nucleus);
+const protonMat=new THREE.MeshStandardMaterial({color:0xe66c63,emissive:0x8d2926,emissiveIntensity:.55,roughness:.3});
+const neutronMat=new THREE.MeshStandardMaterial({color:0xd5c7a5,emissive:0x756344,emissiveIntensity:.28,roughness:.35});
+for(let i=0;i<17;i++){let geo=new THREE.SphereGeometry(.28,20,20),m=new THREE.Mesh(geo,i%2?protonMat:neutronMat);let phi=Math.acos(2*Math.random()-1),theta=Math.random()*Math.PI*2,r=Math.random()*.72;m.position.set(r*Math.sin(phi)*Math.cos(theta),r*Math.sin(phi)*Math.sin(theta),r*Math.cos(phi));nucleus.add(m);}
+const orbitGroup=new THREE.Group();scene.add(orbitGroup);
+for(let i=0;i<3;i++){let curve=new THREE.EllipseCurve(0,0,3.1+i*.32,1.45+i*.28,0,Math.PI*2,false,0);let pts=curve.getPoints(180).map(p=>new THREE.Vector3(p.x,p.y,0));let line=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:i===1?0xf4c76b:0x6c9fc8,transparent:true,opacity:.42}));line.rotation.set(i*.85,(i+1)*.6,i*.4);orbitGroup.add(line);let electron=new THREE.Mesh(new THREE.SphereGeometry(.105,16,16),new THREE.MeshBasicMaterial({color:0x9fe8ff}));electron.material.emissive=new THREE.Color(0x4bbfff);electron.material.emissiveIntensity=1.6;scene.add(electron);electron.userData={a:i*2.1,rx:3.1+i*.32,ry:1.45+i*.28,group:line};electron.userData.update=(t)=>{let a=t*(.45+i*.13)+electron.userData.a;let p=new THREE.Vector3(Math.cos(a)*electron.userData.rx,Math.sin(a)*electron.userData.ry,0);p.applyEuler(line.rotation);electron.position.copy(p);};electron.userData.electron=true;}
+let positions=new Float32Array(900*3);for(let i=0;i<900;i++){positions[i*3]=(Math.random()-.5)*36;positions[i*3+1]=(Math.random()-.5)*24;positions[i*3+2]=(Math.random()-.5)*28;}
+let pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(positions,3));let particles=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x91abc5,size:.025,transparent:true,opacity:.65}));scene.add(particles);
+let mouseX=0,mouseY=0;addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2;});
+let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();nucleus.rotation.y=t*.22;nucleus.rotation.x=Math.sin(t*.18)*.12;orbitGroup.rotation.y=t*.08;scene.traverse(o=>{if(o.userData.electron)o.userData.update(t)});particles.rotation.y=t*.008;particles.rotation.x=t*.004;camera.position.x+=(mouseX*.55-camera.position.x)*.018;camera.position.y+=(1.2-mouseY*.35-camera.position.y)*.018;camera.lookAt(0,0,0);renderer.render(scene,camera);}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+})();
+</script>
+</body>
+</html>
